@@ -17,14 +17,17 @@ function Home() {
         preserveAspectRatio="xMidYMid slice"
         aria-hidden="true"
       >
-        <rect className="monitor-screen" x="158" y="130" width="188" height="119" rx="2" />
+        <path
+          className="monitor-screen"
+          d="M158 130 L347 139 L347 249 L158 249 Z"
+        />
         <svg
           className="ecg-screen"
           x="158"
           y="130"
           width="188"
           height="119"
-          viewBox="158 130 188 119"
+          viewBox="0 0 188 119"
           overflow="hidden"
         >
           <g>
@@ -36,10 +39,12 @@ function Home() {
               dur="2.2s"
               repeatCount="indefinite"
             />
-            <path
-              className="ecg-wave"
-              d="M158 194 H176 L182 191 L187 194 H197 L203 188 L208 200 L214 176 L220 211 L226 188 L231 194 H248 L254 191 L259 194 H269 L275 188 L280 200 L286 176 L292 211 L298 188 L303 194 H346 H364 L370 191 L375 194 H385 L391 188 L396 200 L402 176 L408 211 L414 188 L419 194 H436 L442 191 L447 194 H457 L463 188 L468 200 L474 176 L480 211 L486 188 L491 194 H534"
-            />
+            <g transform="skewY(1.2)">
+              <path
+                className="ecg-wave"
+                d="M0 60 H18 L24 57 L29 60 H39 L45 54 L50 66 L56 42 L62 77 L68 54 L73 60 H90 L96 57 L101 60 H111 L117 54 L122 66 L128 42 L134 77 L140 54 L145 60 H188 H206 L212 57 L217 60 H227 L233 54 L238 66 L244 42 L250 77 L256 54 L261 60 H278 L284 57 L289 60 H299 L305 54 L310 66 L316 42 L322 77 L328 54 L333 60 H376"
+              />
+            </g>
           </g>
         </svg>
       </svg>
@@ -49,14 +54,17 @@ function Home() {
         preserveAspectRatio="none"
         aria-hidden="true"
       >
-        <rect className="monitor-screen" x="158" y="130" width="188" height="119" rx="2" />
+        <path
+          className="monitor-screen"
+          d="M158 130 L347 139 L347 249 L158 249 Z"
+        />
         <svg
           className="ecg-screen"
           x="158"
           y="130"
           width="188"
           height="119"
-          viewBox="158 130 188 119"
+          viewBox="0 0 188 119"
           overflow="hidden"
         >
           <g>
@@ -68,10 +76,12 @@ function Home() {
               dur="2.2s"
               repeatCount="indefinite"
             />
-            <path
-              className="ecg-wave"
-              d="M158 194 H176 L182 191 L187 194 H197 L203 188 L208 200 L214 176 L220 211 L226 188 L231 194 H248 L254 191 L259 194 H269 L275 188 L280 200 L286 176 L292 211 L298 188 L303 194 H346 H364 L370 191 L375 194 H385 L391 188 L396 200 L402 176 L408 211 L414 188 L419 194 H436 L442 191 L447 194 H457 L463 188 L468 200 L474 176 L480 211 L486 188 L491 194 H534"
-            />
+            <g transform="skewY(1.2)">
+              <path
+                className="ecg-wave"
+                d="M0 60 H18 L24 57 L29 60 H39 L45 54 L50 66 L56 42 L62 77 L68 54 L73 60 H90 L96 57 L101 60 H111 L117 54 L122 66 L128 42 L134 77 L140 54 L145 60 H188 H206 L212 57 L217 60 H227 L233 54 L238 66 L244 42 L250 77 L256 54 L261 60 H278 L284 57 L289 60 H299 L305 54 L310 66 L316 42 L322 77 L328 54 L333 60 H376"
+              />
+            </g>
           </g>
         </svg>
       </svg>
