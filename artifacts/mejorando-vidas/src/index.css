@@ -370,7 +370,6 @@
 }
 
 @media (max-width: 600px) {
-  .scene-image { object-position: 12% center; }
   .ecg-desktop { display: none; }
   .ecg-mobile { display: block; }
   .top-nav { min-height: 64px; gap: 10px; padding: 0 13px; }
