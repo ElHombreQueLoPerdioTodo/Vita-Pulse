@@ -742,3 +742,19 @@
   .team-role { font-size: 0.64rem; }
   .team-institution { font-size: 0.67rem; }
 }
+
+@media (max-width: 900px), (hover: none), (pointer: coarse) {
+  .ecg-layer {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  .scene-image { object-position: 100% center; }
+}
+
+@media (max-width: 900px) and (orientation: landscape),
+  (hover: none) and (pointer: coarse) and (orientation: landscape) {
+  .scene-image {
+    transform: scale(2);
+    transform-origin: right center;
+  }
+}
