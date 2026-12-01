@@ -1,0 +1,29 @@
+kind = "video"
+videoAspectRatio = "16:9"
+previewPath = "/mejor-salud-video/"
+title = "Mejor Salud — Video"
+description = "Video animado breve sobre el proyecto Mejor Salud, su enfoque en prevención cardiovascular, electrocardiogramas y privacidad clínica."
+version = "1.0.0"
+id = "artifacts/mejor-salud-video"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/mejor-salud-video/" ]
+localPort = 18924
+
+[services.development]
+run = "pnpm --filter @workspace/mejor-salud-video run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/mejor-salud-video", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/mejor-salud-video/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18924"
+BASE_PATH = "/mejor-salud-video/"
