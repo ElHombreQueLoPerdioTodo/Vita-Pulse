@@ -1,62 +1,63 @@
-import { type ReactNode } from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ErrorBoundary } from '@/components/error-boundary';
-import { Toaster } from '@/components/ui/toaster';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import NotFound from '@/pages/not-found';
-import {
-  Route,
-  Switch,
-  useLocation,
-  Router as WouterRouter,
-} from 'wouter';
-
-const queryClient = new QueryClient();
+import consultationRoom from '@assets/fondo_de_pantalla_1796097312989.jpg';
+import doctorAndPatient from '@assets/3313123_1796097436044.webp';
 
 function Home() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <div className="text-center">
-        <h1 className="text-2xl font-bold text-gray-900">
-          Replit Agent is building...
+    <main className="health-page" aria-label="Mejorando vidas">
+      <img
+        className="scene-image"
+        src={consultationRoom}
+        alt=""
+        aria-hidden="true"
+      />
+      <div className="scene-tint" aria-hidden="true" />
+      <svg
+        className="ecg-layer ecg-desktop"
+        viewBox="0 0 1024 683"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <path
+          className="ecg-base"
+          d="M166 194 H192 L199 191 L204 194 L210 190 L216 194 L222 194 L229 187 L234 200 L239 179 L244 207 L250 188 L255 194 H267 L273 192 L278 194 H289 L294 190 L299 195 H325"
+        />
+        <path
+          className="ecg-pulse"
+          d="M166 194 H192 L199 191 L204 194 L210 190 L216 194 L222 194 L229 187 L234 200 L239 179 L244 207 L250 188 L255 194 H267 L273 192 L278 194 H289 L294 190 L299 195 H325"
+        />
+      </svg>
+      <svg
+        className="ecg-layer ecg-mobile"
+        viewBox="85 0 314 683"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          className="ecg-base"
+          d="M166 194 H192 L199 191 L204 194 L210 190 L216 194 L222 194 L229 187 L234 200 L239 179 L244 207 L250 188 L255 194 H267 L273 192 L278 194 H289 L294 190 L299 195 H325"
+        />
+        <path
+          className="ecg-pulse"
+          d="M166 194 H192 L199 191 L204 194 L210 190 L216 194 L222 194 L229 187 L234 200 L239 179 L244 207 L250 188 L255 194 H267 L273 192 L278 194 H289 L294 190 L299 195 H325"
+        />
+      </svg>
+      <section className="hero-content">
+        <h1 className="hero-title" data-testid="text-page-title">
+          Mejorando vidas
         </h1>
-        <p className="mt-2 text-sm text-gray-600">
-          Your app will appear here once it's ready.
+        <div className="portrait-frame">
+          <img
+            src={doctorAndPatient}
+            alt="Un médico examina a un paciente durante una consulta"
+            data-testid="img-doctor-patient"
+          />
+        </div>
+        <p className="hero-caption" data-testid="text-heart-health-caption">
+          sobre la salud en el tema del corazon
         </p>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }
 
-function Router() {
-  return (
-    // Keep a shared shell (sidebar, navbar) outside the boundary so it
-    // survives a page crash.
-    <RoutedErrorBoundary>
-      <Switch>
-        <Route path="/" component={Home} />
-        <Route component={NotFound} />
-      </Switch>
-    </RoutedErrorBoundary>
-  );
-}
-
-function RoutedErrorBoundary({ children }: { children: ReactNode }) {
-  const [location] = useLocation();
-  return <ErrorBoundary resetKey={location}>{children}</ErrorBoundary>;
-}
-
-function App() {
-  return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
-    </QueryClientProvider>
-  );
-}
-
-export default App;
+export default Home;
