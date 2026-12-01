@@ -19,15 +19,15 @@ function Home() {
       >
         <path
           className="monitor-screen"
-          d="M158 130 L347 139 L347 249 L158 249 Z"
+          d="M158 130 L340 139 L340 249 L158 249 Z"
         />
         <svg
           className="ecg-screen"
           x="158"
           y="130"
-          width="188"
+          width="182"
           height="119"
-          viewBox="0 0 188 119"
+          viewBox="0 0 182 119"
           overflow="hidden"
         >
           <g>
@@ -35,7 +35,7 @@ function Home() {
               attributeName="transform"
               type="translate"
               from="0 0"
-              to="-188 0"
+              to="-188 -4"
               dur="2.2s"
               repeatCount="indefinite"
             />
@@ -56,15 +56,15 @@ function Home() {
       >
         <path
           className="monitor-screen"
-          d="M158 130 L347 139 L347 249 L158 249 Z"
+          d="M158 130 L340 139 L340 249 L158 249 Z"
         />
         <svg
           className="ecg-screen"
           x="158"
           y="130"
-          width="188"
+          width="182"
           height="119"
-          viewBox="0 0 188 119"
+          viewBox="0 0 182 119"
           overflow="hidden"
         >
           <g>
@@ -72,7 +72,7 @@ function Home() {
               attributeName="transform"
               type="translate"
               from="0 0"
-              to="-188 0"
+              to="-188 -4"
               dur="2.2s"
               repeatCount="indefinite"
             />
