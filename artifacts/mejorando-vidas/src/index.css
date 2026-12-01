@@ -411,7 +411,7 @@
 }
 
 @media (max-width: 600px) and (orientation: portrait) {
-  .scene-image { object-position: 13% center; }
+  .scene-image { object-position: 100% center; }
   .ecg-desktop { display: none; }
   .ecg-mobile-tall { display: block; }
 }
@@ -431,6 +431,11 @@
   (max-aspect-ratio: 11/25),
   (max-width: 360px) and (orientation: portrait) {
   .ecg-mobile { display: none; }
+}
+
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .ecg-layer { display: none; }
+  .scene-image { object-position: 100% center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
