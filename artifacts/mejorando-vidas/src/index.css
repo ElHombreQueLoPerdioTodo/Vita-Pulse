@@ -282,7 +282,7 @@
   margin: 0;
   color: #fffdf5;
   font-family: var(--app-font-serif);
-  font-size: clamp(3.4rem, 5.4vw, 5.6rem);
+  font-size: clamp(3.1rem, 7vw, 6.8rem);
   font-weight: 500;
   line-height: 0.98;
   letter-spacing: -0.055em;
@@ -397,7 +397,7 @@
     padding: 86px 18px 12vh;
     transform: none;
   }
-  .hero-title { font-size: clamp(2.35rem, 10vw, 3rem); }
+  .hero-title { font-size: clamp(3rem, 12vw, 4.15rem); }
   .portrait-frame { width: clamp(174px, 52vw, 224px); border-radius: 20px; }
   .portrait-frame img { border-radius: 14px; }
   .hero-caption { max-width: 82vw; letter-spacing: 0.035em; }

@@ -65,7 +65,7 @@ function Home() {
   };
 
   return (
-      <main className="health-page" aria-label="Mejorando vidas">
+      <main className="health-page" aria-label="Mejor salud">
       <img
         className="scene-image"
         src={consultationRoom}
@@ -200,7 +200,7 @@ function Home() {
 
       <section className="hero-content" id="inicio">
         <h1 className="hero-title" data-testid="text-page-title">
-          Me<span className="hero-title-j">j</span>orando vidas
+          me<span className="hero-title-j">j</span>or salud
         </h1>
         <div className="portrait-frame">
           <img
