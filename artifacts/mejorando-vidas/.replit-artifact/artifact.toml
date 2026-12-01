@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Mejorando vidas"
+description = "Una página de salud adaptable con una sala de consulta como fondo, un monitor con electrocardiograma animado y contenido informativo sobre el corazón."
+version = "1.0.0"
+id = "artifacts/mejorando-vidas"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18217
+
+[services.development]
+run = "pnpm --filter @workspace/mejorando-vidas run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/mejorando-vidas", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/mejorando-vidas/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18217"
+BASE_PATH = "/"
