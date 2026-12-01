@@ -65,7 +65,7 @@ function Home() {
   };
 
   return (
-    <main className="health-page" aria-label="Mejor salud">
+      <main className="health-page" aria-label="Mejorando vidas">
       <img
         className="scene-image"
         src={consultationRoom}
@@ -111,8 +111,45 @@ function Home() {
         </svg>
       </svg>
       <svg
-        className="ecg-layer ecg-mobile"
-        viewBox="85 0 314 683"
+        className="ecg-layer ecg-mobile ecg-mobile-tall"
+        viewBox="92 0 314 683"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          className="monitor-screen"
+          d="M158 130 L340 139 L340 249 L158 249 Z"
+        />
+        <svg
+          className="ecg-screen"
+          x="158"
+          y="130"
+          width="182"
+          height="119"
+          viewBox="0 0 182 119"
+          overflow="hidden"
+        >
+          <g>
+            <animateTransform
+              attributeName="transform"
+              type="translate"
+              from="0 0"
+              to="-188 -4"
+              dur="2.2s"
+              repeatCount="indefinite"
+            />
+            <g transform="skewY(1.2)">
+              <path
+                className="ecg-wave"
+                d="M0 60 H18 L24 57 L29 60 H39 L45 54 L50 66 L56 42 L62 77 L68 54 L73 60 H90 L96 57 L101 60 H111 L117 54 L122 66 L128 42 L134 77 L140 54 L145 60 H188 H206 L212 57 L217 60 H227 L233 54 L238 66 L244 42 L250 77 L256 54 L261 60 H278 L284 57 L289 60 H299 L305 54 L310 66 L316 42 L322 77 L328 54 L333 60 H376"
+              />
+            </g>
+          </g>
+        </svg>
+      </svg>
+      <svg
+        className="ecg-layer ecg-mobile ecg-mobile-916"
+        viewBox="83 0 384 683"
         preserveAspectRatio="none"
         aria-hidden="true"
       >
@@ -163,7 +200,7 @@ function Home() {
 
       <section className="hero-content" id="inicio">
         <h1 className="hero-title" data-testid="text-page-title">
-          me<span className="hero-title-j">j</span>or salud
+          Me<span className="hero-title-j">j</span>orando vidas
         </h1>
         <div className="portrait-frame">
           <img
