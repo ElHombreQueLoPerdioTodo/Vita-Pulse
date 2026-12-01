@@ -1,7 +1,69 @@
 import consultationRoom from '@assets/fondo_de_pantalla_1796097312989.jpg';
 import doctorAndPatient from '@assets/3313123_1796097436044.webp';
+import missionLab from '@assets/generated_images/mejorando-mision-lab.webp';
+import memberOne from '@assets/generated_images/mejorando-integrante-1.webp';
+import memberTwo from '@assets/generated_images/mejorando-integrante-2.webp';
+import memberThree from '@assets/generated_images/mejorando-integrante-3.webp';
+import memberFour from '@assets/generated_images/mejorando-integrante-4.webp';
+import { Activity, HeartPulse, ShieldCheck } from 'lucide-react';
+import { useState } from 'react';
+
+const team = [
+  {
+    image: memberOne,
+    role: 'Bioseñales',
+    degree: 'Ingeniería Mecatrónica',
+    institution: 'Universidad Ricardo Palma · URP',
+  },
+  {
+    image: memberTwo,
+    role: 'Hardware',
+    degree: 'Ingeniería Mecatrónica',
+    institution: 'Universidad Ricardo Palma · URP',
+  },
+  {
+    image: memberFour,
+    role: 'Algoritmos',
+    degree: 'Ingeniería Mecatrónica',
+    institution: 'Universidad Ricardo Palma · URP',
+  },
+  {
+    image: memberThree,
+    role: 'Plataforma web y ciberseguridad',
+    degree: 'Ingeniería de Sistemas',
+    institution: 'Universidad de San Martín de Porres · USMP',
+  },
+];
 
 function Home() {
+  const [names, setNames] = useState<string[]>(() => {
+    const defaults = ['Integrante 1', 'Integrante 2', 'Integrante 3', 'Integrante 4'];
+    try {
+      const saved = window.localStorage.getItem('mejorando-vidas-team-names');
+      if (!saved) return defaults;
+      const parsed: unknown = JSON.parse(saved);
+      return Array.isArray(parsed)
+        ? defaults.map((name, index) =>
+            typeof parsed[index] === 'string' && parsed[index].trim()
+              ? parsed[index]
+              : name,
+          )
+        : defaults;
+    } catch {
+      return defaults;
+    }
+  });
+
+  const updateName = (index: number, value: string) => {
+    const next = names.map((name, itemIndex) => itemIndex === index ? value : name);
+    setNames(next);
+    try {
+      window.localStorage.setItem('mejorando-vidas-team-names', JSON.stringify(next));
+    } catch {
+      // Names remain editable for this session if local storage is unavailable.
+    }
+  };
+
   return (
     <main className="health-page" aria-label="Mejor salud">
       <img
@@ -93,14 +155,16 @@ function Home() {
           </svg>
         </a>
         <nav className="main-nav" aria-label="Navegación principal">
-          <a href="#estado-actual">Estado actual</a>
-          <a href="#examen-rapido">Examen rápido</a>
-          <a href="#quienes-somos">Quiénes somos</a>
+          <a href="#estado-actual">Salud cardiovascular</a>
+          <a href="#examen-rapido">Evaluación preventiva</a>
+          <a href="#nuestra-mision">Nuestra misión</a>
         </nav>
       </header>
 
       <section className="hero-content" id="inicio">
-        <h1 className="hero-title" data-testid="text-page-title">mejor salud</h1>
+        <h1 className="hero-title" data-testid="text-page-title">
+          me<span className="hero-title-j">j</span>or salud
+        </h1>
         <div className="portrait-frame">
           <img
             src={doctorAndPatient}
@@ -130,15 +194,84 @@ function Home() {
             sobre tu salud. Esta página no sustituye una consulta médica.
           </p>
         </section>
-        <section className="topic-panel" id="quienes-somos">
-          <span className="topic-kicker">Mejor salud</span>
-          <h2>Quiénes somos</h2>
-          <p>
-            Un espacio dedicado a compartir un mensaje de prevención y cuidado
-            constante para la salud del corazón.
-          </p>
-        </section>
       </div>
+      <section className="mission-area" id="nuestra-mision">
+        <div className="mission-overview">
+          <div className="mission-copy">
+            <span className="mission-kicker">Proyecto universitario · Salud cardiovascular</span>
+            <h2>Nuestra Misión</h2>
+            <p className="mission-description">
+              Como proyecto estudiantil, nos proponemos contribuir a reducir las
+              muertes por emergencias cardíacas que no se detectan a tiempo,
+              democratizar el acceso a electrocardiogramas limpios mediante
+              filtrado de Fourier y proteger la privacidad de cada paciente con
+              ciberseguridad clínica. Son metas que guían nuestro desarrollo,
+              no resultados clínicos comprobados.
+            </p>
+            <div className="mission-pillars" aria-label="Ejes del proyecto">
+              <div className="mission-pillar">
+                <span className="pillar-icon"><HeartPulse size={19} strokeWidth={1.8} /></span>
+                <span>Detección temprana</span>
+              </div>
+              <div className="mission-pillar">
+                <span className="pillar-icon"><Activity size={19} strokeWidth={1.8} /></span>
+                <span>Señal médica limpia</span>
+              </div>
+              <div className="mission-pillar">
+                <span className="pillar-icon"><ShieldCheck size={19} strokeWidth={1.8} /></span>
+                <span>Datos blindados</span>
+              </div>
+            </div>
+          </div>
+          <figure className="mission-visual">
+            <img src={missionLab} alt="Equipo de electrocardiografía en un laboratorio clínico moderno" />
+            <figcaption>
+              <span className="visual-pulse" aria-hidden="true" />
+              Tecnología con enfoque preventivo
+            </figcaption>
+          </figure>
+        </div>
+
+        <div className="team-heading">
+          <div>
+            <span className="mission-kicker">Personas detrás del proyecto</span>
+            <h3>Un equipo, distintas especialidades</h3>
+          </div>
+          <p>Perfiles y fotografías ilustrativos; los nombres se pueden editar.</p>
+        </div>
+        <div className="team-grid">
+          {team.map((member, index) => (
+            <article className="team-card" key={member.role}>
+              <div className="team-photo-wrap">
+                <img
+                  className="team-photo"
+                  src={member.image}
+                  alt={`Retrato ilustrativo genérico para ${names[index] || `Integrante ${index + 1}`}`}
+                />
+              </div>
+              <label className="team-name-label" htmlFor={`team-name-${index}`}>
+                Nombre editable
+              </label>
+              <input
+                id={`team-name-${index}`}
+                className="team-name-input"
+                type="text"
+                value={names[index]}
+                maxLength={48}
+                aria-label={`Nombre editable de Integrante ${index + 1}`}
+                data-testid={`input-team-name-${index + 1}`}
+                onChange={(event) => updateName(index, event.target.value)}
+              />
+              <span className="team-role">{member.role}</span>
+              <p className="team-degree">{member.degree}</p>
+              <p className="team-institution">{member.institution}</p>
+            </article>
+          ))}
+        </div>
+        <p className="illustrative-note">
+          Las imágenes son retratos generados con fines ilustrativos y no representan a integrantes reales.
+        </p>
+      </section>
     </main>
   );
 }
