@@ -11,6 +11,70 @@ function Home() {
         aria-hidden="true"
       />
       <div className="scene-tint" aria-hidden="true" />
+      <svg
+        className="ecg-layer ecg-desktop"
+        viewBox="0 0 1024 683"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <rect className="monitor-screen" x="158" y="130" width="188" height="119" rx="2" />
+        <svg
+          className="ecg-screen"
+          x="158"
+          y="130"
+          width="188"
+          height="119"
+          viewBox="158 130 188 119"
+          overflow="hidden"
+        >
+          <g>
+            <animateTransform
+              attributeName="transform"
+              type="translate"
+              from="0 0"
+              to="-188 0"
+              dur="2.2s"
+              repeatCount="indefinite"
+            />
+            <path
+              className="ecg-wave"
+              d="M158 194 H176 L182 191 L187 194 H197 L203 188 L208 200 L214 176 L220 211 L226 188 L231 194 H248 L254 191 L259 194 H269 L275 188 L280 200 L286 176 L292 211 L298 188 L303 194 H346 H364 L370 191 L375 194 H385 L391 188 L396 200 L402 176 L408 211 L414 188 L419 194 H436 L442 191 L447 194 H457 L463 188 L468 200 L474 176 L480 211 L486 188 L491 194 H534"
+            />
+          </g>
+        </svg>
+      </svg>
+      <svg
+        className="ecg-layer ecg-mobile"
+        viewBox="85 0 314 683"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <rect className="monitor-screen" x="158" y="130" width="188" height="119" rx="2" />
+        <svg
+          className="ecg-screen"
+          x="158"
+          y="130"
+          width="188"
+          height="119"
+          viewBox="158 130 188 119"
+          overflow="hidden"
+        >
+          <g>
+            <animateTransform
+              attributeName="transform"
+              type="translate"
+              from="0 0"
+              to="-188 0"
+              dur="2.2s"
+              repeatCount="indefinite"
+            />
+            <path
+              className="ecg-wave"
+              d="M158 194 H176 L182 191 L187 194 H197 L203 188 L208 200 L214 176 L220 211 L226 188 L231 194 H248 L254 191 L259 194 H269 L275 188 L280 200 L286 176 L292 211 L298 188 L303 194 H346 H364 L370 191 L375 194 H385 L391 188 L396 200 L402 176 L408 211 L414 188 L419 194 H436 L442 191 L447 194 H457 L463 188 L468 200 L474 176 L480 211 L486 188 L491 194 H534"
+            />
+          </g>
+        </svg>
+      </svg>
       <header className="top-nav">
         <a className="brand-mark" href="#inicio" aria-label="Ir al menú principal">
           <svg viewBox="0 0 40 40" aria-hidden="true">
