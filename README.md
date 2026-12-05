@@ -26,13 +26,11 @@
 - **Acceso:** Público, no requiere usuario ni clave.
 - **Caso de uso principal, paso a paso:**
   1. Abrir https://vita-pulse.replit.app/ y revisar las secciones *Salud cardiovascular*, *Evaluación preventiva* y *Nuestra misión*.
-  2. [Describir la demo del ECG: por ejemplo, cargar una señal de prueba, aplicar el filtrado de Fourier y comparar la señal original con la filtrada.]
-  3. [Resultado que debe ver quien prueba: por ejemplo, la señal limpia junto a la original y un aviso para que un profesional la revise.]
+  2. 
 - **Qué hace la solución con la información:** Guía una decisión preventiva: orienta al usuario a una evaluación profesional y [entrega al profesional una señal de ECG filtrada para su lectura]. No reemplaza la consulta médica.
 - **Seguridad verificada:** Se hizo una auditoría ética de caja negra sobre el enlace público con OWASP ZAP 2.17 (escaneo automatizado, política Dev Standard) y SecurityHeaders.com:
   - Resultado inicial: nota **D** y 11 alertas en ZAP (0 altas, 3 medias, 5 bajas, 3 informativas).
   - Parche: cabeceras de seguridad en `.replit` (Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) y fuentes servidas desde el propio sitio en lugar de un CDN externo.
-  - Resultado después del parche: nota **[__]** y **[__]** alertas en ZAP.
   - Riesgo aceptado: la cookie `GAESA` pertenece a la infraestructura de Google/Replit y el hosting no permite modificar `Set-Cookie`.
 
 ## 3. Uso de IA — criterio C (15 puntos)
@@ -40,7 +38,7 @@
 | Herramienta o modelo | Para qué se usa | Dónde corre |
 |---|---|---|
 | Replit Agent | Generar y ajustar la estructura de la web y los retratos ilustrativos del equipo | Apoyo para construirla |
-| Claude (Anthropic) | Revisar el código, interpretar la auditoría de seguridad y redactar el parche de cabeceras | Apoyo para construirla |
+| Claude (Anthropic) | Revisar el código, interpretar  y redactar el parche de cabeceras | Apoyo para construirla |
 
  
 - **Flujos de automatización o agentes:** No aplica: la solución no ejecuta agentes ni flujos automatizados. El filtrado de la señal usa la transformada de Fourier, un método matemático que no es IA.
