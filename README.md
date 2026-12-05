@@ -2,11 +2,8 @@
 
 # Nombre de tu proyecto
 
-> **ConstruThon 2026** · Equipo **CT-___** · _Nombre del equipo_
-> Escribe aquí en una sola frase qué hace tu solución y para quién.
-
-Este README es parte de la evaluación: el jurado y el agente revisor lo leen primero. Reemplaza cada texto en _cursiva_ por el tuyo y borra las indicaciones. Si una sección no aplica, escribe «No aplica» y explica por qué.
-
+> **ConstruThon 2026** · Equipo **CT-041** · do it
+> prevencion y seguimiento evolutivo de trabajadores y familias en postas o hospitales del peru.
 ## Antes de entregar
 
 - [ ] La solución abre y completa su caso de uso principal **sin errores** (bases, art. 6.5).
@@ -18,47 +15,65 @@ Este README es parte de la evaluación: el jurado y el agente revisor lo leen pr
 - [ ] Envié el formulario de entrega con el enlace de este repositorio.
 
 ## 1. Problema e impacto — criterio A (25 puntos)
-
-- **El problema real:** _¿Qué situación del sector AEC o de la educación tech digital resuelves? Que esté bien delimitada: dónde ocurre, a quién afecta._
-- **Para quién es:** _¿Quién usa la solución?_
-- **Qué cambia con ella:** _¿Qué hacía esa persona antes y qué hace ahora?_
-
+ 
+- **El problema real:** Muchas emergencias cardíacas se detectan tarde porque el electrocardiograma (ECG) no está al alcance de todos: los equipos son caros y, cuando se usan equipos sencillos, la señal sale con ruido eléctrico y de movimiento que dificulta la lectura. Además, los datos de salud son sensibles (Ley 29733 de Protección de Datos Personales, Perú) y las plataformas que los manejan suelen publicarse sin controles básicos de seguridad.
+- **Para quién es:** Personal de salud de centros con pocos recursos (postas, consultorios, brigadas) que necesita tomar un ECG y leerlo con confianza, y los pacientes cuyos datos pasan por la plataforma.
+- **Qué cambia con ella:** Antes, sin un equipo de ECG accesible, el paciente se derivaba o se quedaba sin control, y una señal con ruido podía llevar a lecturas dudosas. Con Vita-Pulse se toma el ECG con hardware de bajo costo, la señal se limpia con filtrado de Fourier y el profesional la revisa en una plataforma web auditada en seguridad.
+ 
 ## 2. Cómo probar la solución — criterio B (25 puntos)
-
-- **Enlace o canal de prueba:** _URL, bot o formulario._
-- **Acceso:** _Si pide usuario o clave de prueba, ponlos aquí (solo datos de prueba, nunca reales)._
+ 
+- **Enlace o canal de prueba:** https://vita-pulse.replit.app/
+- **Acceso:** Público, no requiere usuario ni clave.
 - **Caso de uso principal, paso a paso:**
-  1. _Paso 1_
-  2. _Paso 2_
-  3. _Resultado que debe ver quien prueba_
-- **Qué hace la solución con la información:** _Avisa, recomienda, automatiza o guía una decisión. Mostrar datos en un tablero no basta._
-- **Ejecución local (opcional):** _Comandos para correrla, versión de las herramientas y qué variables de `.env.example` hay que completar._
+  1. Abrir https://vita-pulse.replit.app/ y revisar las secciones *Salud cardiovascular*, *Evaluación preventiva* y *Nuestra misión*.
+  2. [Describir la demo del ECG: por ejemplo, cargar una señal de prueba, aplicar el filtrado de Fourier y comparar la señal original con la filtrada.]
+  3. [Resultado que debe ver quien prueba: por ejemplo, la señal limpia junto a la original y un aviso para que un profesional la revise.]
+- **Qué hace la solución con la información:** Guía una decisión preventiva: orienta al usuario a una evaluación profesional y [entrega al profesional una señal de ECG filtrada para su lectura]. No reemplaza la consulta médica.
+- **Seguridad verificada:** Se hizo una auditoría ética de caja negra sobre el enlace público con OWASP ZAP 2.17 (escaneo automatizado, política Dev Standard) y SecurityHeaders.com:
+  - Resultado inicial: nota **D** y 11 alertas en ZAP (0 altas, 3 medias, 5 bajas, 3 informativas).
+  - Parche: cabeceras de seguridad en `.replit` (Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) y fuentes servidas desde el propio sitio en lugar de un CDN externo.
+  - Resultado después del parche: nota **[__]** y **[__]** alertas en ZAP.
+  - Riesgo aceptado: la cookie `GAESA` pertenece a la infraestructura de Google/Replit y el hosting no permite modificar `Set-Cookie`.
 
 ## 3. Uso de IA — criterio C (15 puntos)
-
+ 
 | Herramienta o modelo | Para qué se usa | Dónde corre |
 |---|---|---|
-| _Ej.: Claude, ChatGPT, Gemini u otra_ | _Ej.: clasificar reportes de obra_ | _Parte de la solución / apoyo para construirla_ |
+| Replit Agent | Generar y ajustar la estructura de la web y los retratos ilustrativos del equipo | Apoyo para construirla |
+| Claude (Anthropic) | Revisar el código, interpretar la auditoría de seguridad y redactar el parche de cabeceras | Apoyo para construirla |
 
-- **Flujos de automatización o agentes:** _Cuáles y qué hace cada uno. Se valoran dentro de este criterio (art. 7.1)._
-- **Cómo se verifica el resultado:** _De dónde sale cada resultado y cómo lo comprueba la persona (art. 2.3)._
-- **Quién decide al final:** _La solución fortalece el criterio profesional y no lo sustituye. Explica cómo queda la decisión en la persona._
-
+ 
+- **Flujos de automatización o agentes:** No aplica: la solución no ejecuta agentes ni flujos automatizados. El filtrado de la señal usa la transformada de Fourier, un método matemático que no es IA.
+- **Cómo se verifica el resultado:** La señal filtrada se muestra junto a la original para que el profesional compare. Los hallazgos de seguridad salen de herramientas estándar (OWASP ZAP y SecurityHeaders.com), cuyos reportes cualquiera puede repetir con el mismo enlace.
+- **Quién decide al final:** El profesional de salud. Vita-Pulse entrega una señal más legible y orienta a la evaluación preventiva, pero el diagnóstico y la decisión clínica quedan siempre en la persona. La web lo indica: «Esta página no sustituye una consulta médica».
+ 
 ## 4. Viabilidad — criterio D (10 puntos)
-
-- **Costo de operación:** _Estimado mensual, por uso o por usuario._
-- **Límites:** _Qué no hace todavía o dónde puede fallar._
-- **Datos necesarios:** _Qué datos requiere para funcionar de verdad y de dónde saldrían._
-- **Qué falta para un piloto:** _Los 3 pasos siguientes._
-
+ 
+- **Costo de operación:** Hosting web en Replit: [S/ __ al mes]. Hardware de ECG por unidad: [S/ __]. La seguridad no agrega costo: son cabeceras de configuración.
+- **Límites:** Es un prototipo universitario. No es un dispositivo médico certificado ni tiene validación clínica. [La web aún no muestra la señal del hardware en tiempo real.] No guarda datos reales de pacientes.
+- **Datos necesarios:** Señales de ECG de prueba o de bases públicas (por ejemplo, PhysioNet) para validar el filtro. En un piloto real, señales tomadas con el consentimiento del paciente.
+- **Qué falta para un piloto:**
+  1. Conectar el hardware a la web y mostrar la señal original y la filtrada.
+  2. Validar el filtro con señales públicas y la revisión de un profesional de salud.
+  3. Probarlo en un centro de salud aliado, con consentimiento informado y protección de datos según la Ley 29733.
+ 
 ## 5. Componentes reutilizados y licencias
-
+ 
 La solución se construye durante el hackathon (6.6). Se pueden reutilizar librerías abiertas y componentes propios previos, **declarados aquí**. El equipo responde por las licencias de lo que use (7.4).
-
+ 
 | Componente | Origen y licencia | ¿Existía antes del 5 de diciembre? |
 |---|---|---|
-| _Ej.: librería X_ | _Enlace y licencia_ | _Sí / No_ |
-
+| React y Vite | https://react.dev · https://vitejs.dev · MIT | Sí |
+| Tailwind CSS | https://tailwindcss.com · MIT | Sí |
+| Radix UI y componentes shadcn/ui | https://www.radix-ui.com · https://ui.shadcn.com · MIT | Sí |
+| lucide-react (íconos) | https://lucide.dev · ISC | Sí |
+| framer-motion | https://www.framer.com/motion · MIT | Sí |
+| Express | https://expressjs.com · MIT | Sí |
+| Fuentes DM Sans y Fraunces (@fontsource) | https://fontsource.org · SIL Open Font License 1.1 | Sí |
+| Plantilla de proyecto de Replit (pnpm workspace) | https://replit.com · [revisar términos de Replit] | Sí |
+| Imágenes de fondo y consulta médica | [Origen y licencia de cada imagen] | [ No] |
+| Retratos ilustrativos del equipo | Generados con IA (Replit Agent), no representan personas reales | No |
+ 
 ## 6. Equipo
 
 | Nombre | Rol |
